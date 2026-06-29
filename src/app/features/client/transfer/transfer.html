@@ -1,0 +1,24 @@
+<div class="container mt-4" style="max-width: 500px;">
+  <div class="card shadow p-4">
+    <h3 class="mb-4" style="color: #430C05;">Nouveau Transfert</h3>
+    
+    <form [formGroup]="transferForm" (ngSubmit)="onTransfer()">
+      <div class="mb-3">
+        <label class="form-label">Numéro destinataire</label>
+        <input formControlName="phoneNumber" class="form-control" placeholder="+221...">
+        <small *ngIf="transferForm.get('phoneNumber')?.invalid && transferForm.get('phoneNumber')?.touched" class="text-danger">
+          Format requis : +221 suivi de 9 chiffres.
+        </small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Montant (F CFA)</label>
+        <input formControlName="amount" type="number" class="form-control">
+      </div>
+
+      <button type="submit" [disabled]="transferForm.invalid" class="btn w-100" style="background-color: #E1A624; color: #430C05; font-weight: bold;">
+        Transférer
+      </button>
+    </form>
+  </div>
+</div>
