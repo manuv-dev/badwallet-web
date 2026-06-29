@@ -1,1 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --sidebar-bg: #430C05;     /* Fond du menu (Marron foncé) */
+  --active-color: #E1A624;   /* Couleur logo et actif (Or/Jaune) */
+}
+
+/* 1. Background du Menu (Barre latérale) */
+.sidebar {
+  background-color: var(--sidebar-bg) !important;
+  opacity: 1 !important; /* Force l'opacité totale */
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.3);
+  color: #ffffff !important;
+}
+
+/* 2. Logo (Couleur Or) */
+.brand-logo {
+  color: var(--active-color) !important;
+  font-weight: 900;
+  font-size: 1.8rem;
+  padding: 1.5rem;
+  opacity: 1 !important;
+}
+
+/* 3. Liens du menu (Texte blanc pour contraster avec le fond marron) */
+.nav-link {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 500;
+}
+
+/* 4. Onglet Actif (Couleur Or à 100% d'opacité) */
+.nav-link.active {
+  background-color: var(--active-color) !important;
+  color: #000000 !important; /* Texte noir sur fond or pour la lisibilité */
+  opacity: 1 !important;
+  font-weight: bold;
+  border-radius: 0; /* Pour un look plus carré/banque */
+}
+
+/* Effet de survol */
+.nav-link:hover:not(.active) {
+  background-color: rgba(225, 166, 36, 0.2);
+}

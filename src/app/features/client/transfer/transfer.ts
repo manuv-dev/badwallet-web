@@ -1,11 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
 import { BalanceStoreService } from '../../../core/services/balance-store.service'; // 2. Ton chemin correct
 @Component({
   selector: 'app-transfer',
   standalone: true,
-  imports: [ReactiveFormsModule, NgIf],
+  imports: [ReactiveFormsModule],
   templateUrl: './transfer.html'
 })
 export class Transfer {
@@ -20,26 +19,25 @@ export class Transfer {
 
     onTransfer() {
     if (this.transferForm.valid) {
+      // 1. Récupération des données
+      // 'phoneNumber' vient de ton input (destinataire)
+      // 'amount' vient de ton input
       const { phoneNumber, amount } = this.transferForm.value;
-      const sender = this.balanceStore.phoneNumber();
-      const transferAmount = Number(amount);
+      
+      // Ton numéro connecté (le numéro actif)
+      const sender = this.balanceStore.phoneNumber(); 
 
-      if (Number.isNaN(transferAmount)) {
-        alert('Montant invalide.');
-        return;
-      }
-
-      this.balanceStore.transfer(sender, phoneNumber, transferAmount).subscribe({
+      this.balanceStore.transfer(sender, phoneNumber, amount).subscribe({
         next: () => {
           alert('Transfert réussi !');
-          this.transferForm.reset({
-            phoneNumber: '+221',
-            amount: null
+          this.transferForm.reset({ 
+              phoneNumber: '+221', // On remet le numéro par défaut après l'envoi
+              amount: '' 
           });
         },
         error: (err) => {
           console.error('Erreur API:', err);
-          alert('Échec du transfert : vérifiez les numéros et réessayez.');
+          alert('Échec du transfert : vérifiez le numéro destinataire.');
         }
       });
     }

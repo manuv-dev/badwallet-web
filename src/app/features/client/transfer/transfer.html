@@ -6,10 +6,11 @@
       <div class="mb-3">
         <label class="form-label">Numéro destinataire</label>
         <input formControlName="phoneNumber" class="form-control" placeholder="+221...">
-        <small *ngIf="transferForm.get('phoneNumber')?.invalid && transferForm.get('phoneNumber')?.touched" class="text-danger">
-          Format requis : +221 suivi de 9 chiffres.
-        </small>
-      </div>
+        
+        @if (transferForm.get('phoneNumber')?.invalid && transferForm.get('phoneNumber')?.touched) {
+            <small class="text-danger">Format requis : +221 suivi de 9 chiffres.</small>
+        }
+    </div>
 
       <div class="mb-3">
         <label class="form-label">Montant (F CFA)</label>
