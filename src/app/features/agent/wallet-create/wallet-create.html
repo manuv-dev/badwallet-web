@@ -1,1 +1,30 @@
-<p>wallet-create works!</p>
+<div class="container mt-4" style="max-width: 600px;">
+  <div class="card shadow p-4">
+    <h3 class="mb-4" style="color: #430C05;">Créer un wallet</h3>
+
+    <form [formGroup]="form" (ngSubmit)="createWallet()">
+      <div class="mb-3">
+        <label class="form-label">Nom du propriétaire</label>
+        <input formControlName="ownerName" class="form-control" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Numéro téléphone</label>
+        <input formControlName="phone" class="form-control" placeholder="+221..." />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Solde initial</label>
+        <input formControlName="balance" type="number" class="form-control" />
+      </div>
+
+      <div *ngIf="message()" class="alert alert-info py-2">
+        {{ message() }}
+      </div>
+
+      <button class="btn w-100" type="submit" [disabled]="loading()" style="background-color: #E1A624; color: #430C05; font-weight: bold;">
+        {{ loading() ? 'Création...' : 'Créer le wallet' }}
+      </button>
+    </form>
+  </div>
+</div>

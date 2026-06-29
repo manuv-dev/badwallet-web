@@ -1,1 +1,127 @@
-<p>wallet-list works!</p>
+<div class="container mt-4">
+  <div class="card shadow p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0" style="color: #430C05;">Liste des wallets</h3>
+      <button class="btn" type="button" routerLink="/admin/create-wallet" style="background-color: #E1A624; color: #430C05; font-weight: bold;">Créer un wallet</button>
+    </div>
+
+    <div *ngIf="message()" class="alert alert-info py-2">
+      {{ message() }}
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3">
+          <small class="text-muted">Wallets disponibles</small>
+          <h4 class="fw-bold mb-0" style="color: #430C05;">{{ wallets().length }}</h4>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3">
+          <small class="text-muted">Recherche</small>
+          <input class="form-control mt-2" [(ngModel)]="searchTerm" (ngModelChange)="search()" placeholder="Chercher par nom ou téléphone" />
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading()" class="text-muted">Chargement...</div>
+
+    <div class="row g-3" *ngIf="filteredWallets().length > 0">
+      <div class="col-md-8">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Propriétaire</th>
+              <th>Téléphone</th>
+              <th>Solde</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let wallet of filteredWallets()" (click)="selectWallet(wallet)" style="cursor: pointer;">
+              <td>{{ wallet.ownerName || '—' }}</td>
+              <td>{{ wallet.phoneNumber }}</td>
+              <td>{{ wallet.balance | number:'1.0-0' }} F CFA</td>
+              <td>{{ wallet.status || 'Actif' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3">
+          <h5 style="color: #430C05;">Action rapide</h5>
+          <p class="text-muted small mb-3">Sélectionnez un wallet puis choisissez une action.</p>
+
+          <div *ngIf="selectedWallet()" class="mb-3">
+            <div class="fw-bold">{{ selectedWallet().ownerName || selectedWallet().phoneNumber }}</div>
+            <small class="text-muted">Solde actuel : {{ selectedWallet().balance | number:'1.0-0' }} F CFA</small>
+          </div>
+
+          <div class="d-grid gap-2 mb-3">
+            <button class="btn" type="button" (click)="openAction('deposit')" style="background-color: #E1A624; color: #430C05; font-weight: bold;">Dépôt</button>
+            <button class="btn btn-outline-secondary" type="button" (click)="openAction('withdraw')">Retrait</button>
+          </div>
+
+          <div *ngIf="actionType()" class="border rounded-3 p-3 bg-light">
+            <div class="fw-semibold mb-2" style="color: #430C05;">
+              {{ actionType() === 'deposit' ? 'Dépôt de fonds' : 'Retrait de fonds' }}
+            </div>
+
+            <div *ngIf="selectedActionType() === 'deposit'" class="mb-3">
+              <label class="form-label">Méthode de paiement *</label>
+              <select class="form-select" [(ngModel)]="paymentMethod">
+                <option value="">Choisir une méthode</option>
+                <option value="CREDIT_CARD">CREDIT_CARD</option>
+                <option value="WALLET_TARGET">WALLET_TARGET</option>
+              </select>
+            </div>
+
+            <div class="small text-muted mb-3" *ngIf="selectedActionType() === 'deposit'">
+              Le dépôt sera traité avec la méthode sélectionnée.
+            </div>
+
+            <div class="small text-muted mb-3" *ngIf="selectedActionType() === 'withdraw'">
+              Un frais de retrait de 1% s’appliquera, plafonné à 5000 CFA.
+            </div>
+
+            <label class="form-label">Montant</label>
+            <input type="number" class="form-control mb-2" [(ngModel)]="actionAmount" placeholder="0" />
+
+            <button class="btn w-100" type="button" (click)="submitAction()" style="background-color: #430C05; color: white; font-weight: bold;">
+              {{ selectedActionType() === 'deposit' ? 'Valider le dépôt' : selectedActionType() === 'withdraw' ? 'Valider le retrait' : 'Valider l’opération' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4" *ngIf="totalPages() > 1">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 rounded-3 ">
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="btn btn-sm"
+            type="button"
+            (click)="goToPage(currentPage() - 1)"
+            [disabled]="!hasPreviousPage()"
+            style="background-color: #430C05; color: white; min-width: 110px;">
+            ← Précédent
+          </button>
+
+          <span class="px-3 py-2 rounded-pill fw-semibold" style="background-color: #E1A624; color: #430C05;">
+            Page {{ currentPage() + 1 }} / {{ totalPages() }}
+          </span>
+
+          <button
+            class="btn btn-sm"
+            type="button"
+            (click)="goToPage(currentPage() + 1)"
+            [disabled]="!hasNextPage()"
+            style="background-color: #430C05; color: white; min-width: 110px;">
+            Suivant →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

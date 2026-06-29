@@ -28,6 +28,11 @@ export const routes: Routes = [
 
   {
     path: 'admin',
+    redirectTo: 'admin/wallets',
+    pathMatch: 'full'
+  },
+  {
+    path: 'admin',
     loadComponent: () => import('./features/agent/layouts/agent-layout/agent-layout').then(m => m.AgentLayout),
     children: [
       { 

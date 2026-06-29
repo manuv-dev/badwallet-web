@@ -53,6 +53,20 @@ export class Bills implements OnInit {
     }
   }
 
+  paySingle(bill: BillItem) {
+    this.loading.set(true);
+    this.balanceStore.payBill(this.balanceStore.phoneNumber(), bill.amount).subscribe({
+      next: () => {
+        this.message.set(`Facture ${bill.reference ?? bill.id} payée avec succès.`);
+        this.loadFactures();
+      },
+      error: () => {
+        this.loading.set(false);
+        this.message.set('Échec du paiement de la facture.');
+      }
+    });
+  }
+
   paySelected() {
     const ids = this.selectedFactures();
     if (ids.length === 0) {

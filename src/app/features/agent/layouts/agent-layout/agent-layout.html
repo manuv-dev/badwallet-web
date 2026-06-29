@@ -1,1 +1,26 @@
-<p>agent-layout works!</p>
+<div class="d-flex">
+  <nav class="sidebar d-flex flex-column p-3 vh-100" style="width: 250px;">
+    <h4 class="brand-logo mb-4">BadWallet Agent</h4>
+
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+        <a routerLink="/admin/wallets" routerLinkActive="active" class="nav-link">Wallets</a>
+      </li>
+      <li>
+        <a routerLink="/admin/create-wallet" routerLinkActive="active" class="nav-link">Créer un wallet</a>
+      </li>
+      <li>
+        <a routerLink="/client/dashboard" routerLinkActive="active" class="nav-link">Retour client</a>
+      </li>
+    </ul>
+
+    <div class="mt-auto p-2 bg-white rounded shadow-sm border-start border-4 border-warning">
+      <small class="text-muted d-block" style="font-size: 0.7rem;">ESPACE ADMIN</small>
+      <span class="fw-bold" style="color: #430C05;">Gestion wallets</span>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 p-4">
+    <router-outlet></router-outlet>
+  </main>
+</div>

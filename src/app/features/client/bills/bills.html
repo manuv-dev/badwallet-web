@@ -33,7 +33,14 @@
           <td>{{ bill.provider }}</td>
           <td>{{ bill.amount | number:'1.0-0' }} F CFA</td>
           <td>{{ bill.dueDate }}</td>
-          <td>{{ bill.status }}</td>
+          <td>
+            <div class="d-flex justify-content-between align-items-center">
+              <span>{{ bill.status }}</span>
+              <button class="btn btn-sm" type="button" (click)="paySingle(bill)" style="background-color: #E1A624; color: #430C05; font-weight: bold;">
+                Payer
+              </button>
+            </div>
+          </td>
         </tr>
       </tbody>
     </table>
