@@ -1,0 +1,28 @@
+<div class="d-flex">
+  <nav class="sidebar d-flex flex-column p-3 vh-100" style="width: 250px;">
+  <h4 class="brand-logo mb-4">BadWallet</h4>
+  
+  <ul class="nav nav-pills flex-column mb-auto">
+    <li class="nav-item">
+      <a routerLink="/client/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
+    </li>
+    <li>
+      <a routerLink="/client/transfer" routerLinkActive="active" class="nav-link">Transfert</a>
+    </li>
+    <li>
+      <a routerLink="/client/bills" routerLinkActive="active" class="nav-link">Factures</a>
+    </li>
+    <li>
+      <a routerLink="/client/transactions" routerLinkActive="active" class="nav-link">Transactions</a>
+    </li>
+  </ul>
+
+  <div class="mt-auto p-2 bg-white rounded shadow-sm border-start border-4 border-warning">
+    <small class="text-muted d-block" style="font-size: 0.7rem;">COMPTE ACTIF</small>
+    <span class="fw-bold" style="color: #430C05;">{{ balanceStore.phoneNumber() }}</span>
+  </div>
+</nav>
+  <main class="flex-grow-1 p-4">
+    <router-outlet></router-outlet>
+  </main>
+</div>
