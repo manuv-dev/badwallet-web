@@ -1,1 +1,51 @@
-<p>transactions works!</p>
+<div class="container mt-4">
+  <div class="card shadow p-4">
+    <h3 class="mb-4" style="color: #430C05;">Historique des transactions</h3>
+
+    <form [formGroup]="form" (ngSubmit)="loadTransactions()" class="row g-3 mb-3">
+      <div class="col-md-3">
+        <select formControlName="type" class="form-select">
+          <option value="">Tous types</option>
+          <option value="DEPOSIT">Dépôt</option>
+          <option value="WITHDRAW">Retrait</option>
+          <option value="TRANSFER">Transfert</option>
+          <option value="PAYMENT">Paiement</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input formControlName="fromDate" type="date" class="form-control" placeholder="De" />
+      </div>
+      <div class="col-md-3">
+        <input formControlName="toDate" type="date" class="form-control" placeholder="À" />
+      </div>
+      <div class="col-md-3">
+        <button class="btn w-100" type="submit" style="background-color: #E1A624; color: #430C05; font-weight: bold;">Filtrer</button>
+      </div>
+    </form>
+
+    <div *ngIf="message()" class="alert alert-info py-2">
+      {{ message() }}
+    </div>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Montant</th>
+          <th>Solde</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tx of transactions()">
+          <td>{{ tx.date }}</td>
+          <td>{{ tx.type }}</td>
+          <td>{{ tx.description }}</td>
+          <td>{{ tx.amount | number:'1.0-0' }} F CFA</td>
+          <td>{{ tx.balance | number:'1.0-0' }} F CFA</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

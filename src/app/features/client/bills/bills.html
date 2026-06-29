@@ -1,1 +1,48 @@
-<p>bills works!</p>
+<div class="container mt-4">
+  <div class="card shadow p-4">
+    <h3 class="mb-4" style="color: #430C05;">Factures impayées</h3>
+
+    <form [formGroup]="form" (ngSubmit)="loadFactures()" class="row g-3 mb-3">
+      <div class="col-9">
+        <input formControlName="provider" class="form-control" placeholder="Filtrer par fournisseur (WOYAFA L, ISM...)" />
+      </div>
+      <div class="col-3">
+        <button class="btn w-100" type="submit" style="background-color: #E1A624; color: #430C05; font-weight: bold;">Filtrer</button>
+      </div>
+    </form>
+
+    <div *ngIf="message()" class="alert alert-info py-2">
+      {{ message() }}
+    </div>
+
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Fournisseur</th>
+          <th>Montant</th>
+          <th>Échéance</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let bill of bills()">
+          <td>
+            <input type="checkbox" [checked]="selectedFactures().includes(bill.id)" (change)="toggleFacture(bill.id)" />
+          </td>
+          <td>{{ bill.provider }}</td>
+          <td>{{ bill.amount | number:'1.0-0' }} F CFA</td>
+          <td>{{ bill.dueDate }}</td>
+          <td>{{ bill.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <span>{{ selectedFactures().length }} facture(s) sélectionnée(s)</span>
+      <button class="btn" [disabled]="selectedFactures().length === 0" (click)="paySelected()" style="background-color: #E1A624; color: #430C05; font-weight: bold;">
+        Payer les factures sélectionnées
+      </button>
+    </div>
+  </div>
+</div>
